@@ -1,27 +1,35 @@
 import { useState } from "react";
 
-interface Person {
+export enum Countries {
+  Brazil = "Brazil",
+  France = "France",
+  India = "India",
+}
+
+interface Props {
   name: string;
   age: number;
   isMarried: boolean;
+  Country?: Countries;
 }
 
-const Person = (props: Person) => {
+const User = (props: Props) => {
   const [personBio, setPersonBio] = useState<string | null>(null);
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setPersonBio(event.target.value);
   };
   return (
     <>
-      <p>Name:{props.name}</p>
-      <p>age:{props.age}</p>
-      <p>is he Marries:{props.isMarried}</p>
+      <p>Name: {props.name}</p>
+      <p>Age: {props.age}</p>
+      <p>Is married: {props.isMarried ? "Yes" : "No"}</p>
       <p>
-        {props.name} Bio is :{!personBio ? "not available" : personBio}
+        {props.name} Bio is: {!personBio ? "not available now" : personBio}
       </p>
-      <input onChange={handleChange}></input>
+      <p>Country name is {props.Country}</p>
+      <input onChange={handleChange} />
     </>
   );
 };
 
-export default Person;
+export default User;

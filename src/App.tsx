@@ -1,11 +1,17 @@
 import "./App.css";
-import Person from "./components/Person";
+import User, { Countries } from "./components/Person";
+import { UserProvider } from "./contexts/UserContext";
 
 function App() {
   return (
-    <>
-      <Person name={"chandu"} age={23} isMarried={false} />
-    </>
+    <UserProvider>
+      <User
+        name={"chandu"}
+        age={23}
+        isMarried={false}
+        Country={Countries.India}
+      />
+    </UserProvider>
   );
 }
 
